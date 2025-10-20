@@ -1,0 +1,28 @@
+# R build file
+
+universe = docker # the software we tell Condor we need is contained in a Docker container
+docker_image = kharra/chtc_practice:v1 # we're telling Condor where to "download" our container
+log = /home/harra/logerr/cluster_$(Cluster).log # telling Condor where to store our .log files (change "harra" to your name)
+error = /home/harra/logerr/cluster_$(Cluster)_$(Process).err # same thing for errors (in R script or otherwise)
+
+
+executable = /home/harra/practice_sim/run_CHTC_practice.sh # telling Condor we wish to run what our .sh file says 
+arguments = $(Process) 
+output = /home/harra/logerr/cluster_$(Cluster)_$(Process).out # telling Condor where to put our output (not our results), usually what R echos
+error = /home/harra/logerr/cluster_$(Cluster)_$(Process).err #telling where to put error files 
+initialdir = practice_sim # telling Condor which folder to set as our "working" directory
+
+
+should_transfer_files = YES # telling Condor to transfer files that result from our simulation (not sure when you'd want this disabled ever)
+when_to_transfer_output = ON_EXIT # telling condor to transfer those files when that job is done
+transfer_input_files = CHTC_practice_sim.R # transfer our R script onto HTC
+transfer_output_remaps = "practice_sim_res.Rdata = /home/harra/practice_sim/practice_sim_res_$(Process).Rdata" # changing the name/location of our results saved
+# The syntax is transfer_output_remaps = "FileCreatedInJob = /path/to/save/file/NewNameOfFile"
+
+
+request_cpus = 1 # how many CPUs you want (typically 1 is more than enough)
+request_memory = 6GB # how much RAM you want (working memory)
+request_disk = 100MB # how muuh disk space or storage you want
+
+
+queue 2 # telling Condor how many jobs (iterations) you want, doing >2 to test things before a full run (100+ jobs usually) 
