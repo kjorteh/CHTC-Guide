@@ -31,25 +31,4 @@ First, let’s define so basic terminology used in this guide and beyond.
 
 - **Jobs**: the units of work submitted to Condor (e.g. running an R Script). If you want to do 100 replications of some simulated process in R, we would submit 100 jobs to Condor. 
 
-Now that we have a basic of understanding of what CHTC is, let’s look at what computer software we need to use it. 
-
-This guide is primarily targeted towards PC users, however there are some Mac guidance as well. However, many things will be very similar between the two. 
-
-We need to install some programs to access CHTC and properly prepare to use it for simulations. 
-
-
-## Computer Programs Needed
-
-- **GlobalProtect (VPN)**, download instructions found here. You need this because accessing Condor can only be done on the UW network, so if you want to run simulations off-campus you’ll need to connect to a VPN.
-
-- **WinSCP (Windows only)**, download instructions found here. This program allows you to more easily transfer files (e.g., your R script) onto Condor, and then save your simulation results back onto your own machine.
-
-- **Cyberduck (Mac or Windows)**, download instructions found here. This program allows you to more easily transfer files (e.g., your R script) onto Condor, and then save your simulation results back onto your own machine. More information, including alternative programs, can be found here. 
-
-- **PuTTy**, download instructions found here. Used to log in to Condor, where you use line commands to submit “jobs” (simulations), check the status of your simulations, etc.
-
-- **Docker (optional, but likely needed),** download here. Docker is needed to create a container of the necessary software (e.g., R packages) so your simulations can run on CHTC. If you are using R packages that use a different compiler than regular R (e.g. rstanarm or rjags, found in a lot of Bayes packages), you will need to use Docker to run your simulations on Condor. You’ll need to set up a free account. 
-
-Once these programs are installed and running on your computer, you can now run your own simulations! 
-
-CHTC has a basic tutorial for familiarizing yourself with the Condor workflow here. Their website has a lot of guides, including examples, to help you get started and troubleshoot. The steps to prepare for submitting simulations are as follows. 
+Contact Kjorte at harra@wisc.edu for the full beginners guide.
